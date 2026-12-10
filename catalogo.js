@@ -158,10 +158,6 @@ const obras = [
       [
         "Dramaturgia y dirección",
         "Ferran Gordillo"
-      ],
-      [
-        "Producción",
-        "NOOS, IJAD Dance Company, Espronceda Institute of the Arts y OOT Festival"
       ]
     ]
   },

@@ -434,15 +434,19 @@ const obras = [
     "year": "2024",
     "text": "Una cartografía del cuerpo de la bailarina sirve de base a un archivo de movimientos. La coreografía se amplía con las combinaciones que propone una máquina.",
     "group": "Escena",
-    "cover": "aka.webp",
+    "cover": "aka-foto-1.webp",
     "imgs": [
-      "aka-gal-1.webp",
-      "aka-gal-2.webp",
-      "aka-gal-3.webp",
-      "aka-gal-4.webp",
-      "aka-gal-5.webp",
-      "aka-gal-6.webp",
-      "aka-gal-7.webp"
+      "aka-foto-1.webp",
+      "aka-foto-2.webp",
+      "aka-foto-3.webp",
+      "aka-foto-4.webp",
+      "aka-foto-5.webp",
+      "aka-foto-6.webp",
+      "aka-foto-7.webp",
+      "aka-foto-8.webp",
+      "aka-foto-9.webp",
+      "aka-foto-10.webp",
+      "aka-foto-11.webp"
     ],
     "videos": [
       {

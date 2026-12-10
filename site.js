@@ -4,14 +4,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const link = w => '#/obra/' + w.id;
 const poster = w => w.trailer ? media(w.trailer.replace('.mp4', '-poster.webp')) : media(w.cover);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const studio = 'Somos una productora híbrida de Barcelona. Trabajamos entre el teatro, el cine y la realidad extendida para contar historias que se viven dentro y fuera de la pantalla.';
-const credo = 'Creamos ficción para explorar lo (im)posible,\ny tecnología para hacerlo realidad.';
 let cleanup = [];
-
-const agenda = [
-  { when: '3 y 4 de febrero de 2027', what: 'ISE Spark, Barcelona', text: 'Primera presentación pública de O, en proceso de creación, dentro de Integrated Systems Europe.', id: 'o' },
-  { when: 'Diciembre de 2026', what: 'NUMIX LAB', text: 'Conferencia-performance de cierre sobre artes escénicas expandidas, con INTER:FASE en directo.', id: 'interfase' }
-];
+const works = () => obras.map(loc);
 
 /* ---------- shared pieces ---------- */
 const speaker = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>';
@@ -19,7 +13,7 @@ function audioButton(setMuted) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'audio';
   let muted = true;
-  const update = () => { b.setAttribute('aria-pressed', String(!muted)); b.innerHTML = speaker + '<span>' + (muted ? 'Activar sonido' : 'Silenciar') + '</span>'; };
+  const update = () => { b.setAttribute('aria-pressed', String(!muted)); b.innerHTML = speaker + '<span>' + (muted ? t('soundOn') : t('soundOff')) + '</span>'; };
   b.onclick = () => { muted = !muted; setMuted(muted); update(); };
   update();
   return b;
@@ -57,21 +51,23 @@ function tile(w, img, feature) {
 
 /* ---------- pages ---------- */
 function home() {
-  const picks = ['o', 'marys-room', 'interfase', 'field-recordings-film', 'lo-inaudible'].map(id => obras.find(w => w.id === id)).filter(Boolean);
+  const all = works(), credo = t('credo');
+  const picks = ['o', 'marys-room', 'interfase', 'field-recordings-film', 'lo-inaudible'].map(id => all.find(w => w.id === id)).filter(Boolean);
+  const title = t('heroTitle').split('|').map(l => '<span>' + l + '</span>').join(' ');
   main.innerHTML =
-    '<section class="hero">' + (innerWidth > 900 ? videoTag(media('noos-intro-1080.mp4'), media('noos-intro-1080-poster.webp'), 'Reel de NOOS 2026') : videoTag(media('noos-intro-720.mp4'), media('noos-intro-poster.webp'), 'Reel de NOOS 2026')) +
-      '<div class="hero-copy"><div><h1>Nuestra realidad es la ficción.</h1><p class="tagline data">/ ARTES ESCÉNICAS EXPANDIDAS / XR / AUDIOVISUAL /</p></div>' +
+    '<section class="hero">' + (innerWidth > 900 ? videoTag(media('noos-intro-1080.mp4'), media('noos-intro-1080-poster.webp'), t('reel')) : videoTag(media('noos-intro-720.mp4'), media('noos-intro-poster.webp'), t('reel'))) +
+      '<div class="hero-copy"><div><h1>' + title + '</h1><p class="tagline data">' + t('tagline') + '</p></div>' +
       '<div class="hero-side"><span class="tc" aria-hidden="true">REEL 00:00:00</span></div></div></section>' +
     '<section class="noosfera wrap"><div class="entry">' +
         '<h2>Noosfera</h2>' +
-        '<p class="etym">Del griego <i>nóos</i>, mente, y <i>sphaira</i>, esfera.</p>' +
-        '<p class="def">La dimensión universal del pensamiento, los imaginarios y los sueños.</p>' +
+        '<p class="etym">' + t('etym') + '</p>' +
+        '<p class="def">' + t('def') + '</p>' +
       '</div><p class="credo sr-only">' + credo + '</p><canvas class="ink" aria-hidden="true"></canvas></section>' +
     '<div class="wrap">' +
-      '<section class="section works-home"><div class="sectionhead"><h2>Obras seleccionadas</h2><a class="textlink" href="#/portfolio">Todas las obras</a></div><ul class="index">' + picks.map(row).join('') + '</ul></section>' +
-      '<section class="section"><div class="sectionhead"><h2>Próximas fechas</h2></div><div class="agenda">' +
-        agenda.map(d => '<a class="date" href="#/obra/' + d.id + '"><time>' + esc(d.when) + '</time><strong>' + esc(d.what) + '</strong><p>' + esc(d.text) + '</p></a>').join('') + '</div></section>' +
-      '<section class="section statement"><h2 class="statement-title">Sobre nosotros</h2><div><p>' + studio + '</p><div class="links"><a class="textlink" href="#/sobre-nosotros">Conocer NOOS</a><a class="textlink" href="media/noos-dossier.pdf" target="_blank" rel="noopener">Descargar dossier</a></div></div></section>' +
+      '<section class="section works-home"><div class="sectionhead"><h2>' + t('selected') + '</h2><a class="textlink" href="#/portfolio">' + t('allWorks') + '</a></div><ul class="index">' + picks.map(row).join('') + '</ul></section>' +
+      '<section class="section"><div class="sectionhead"><h2>' + t('upcoming') + '</h2></div><div class="agenda">' +
+        AGENDA[lang].map(d => '<a class="date" href="#/obra/' + d.id + '"><time>' + esc(d.when) + '</time><strong>' + esc(d.what) + '</strong><p>' + esc(d.text) + '</p></a>').join('') + '</div></section>' +
+      '<section class="section statement"><h2 class="statement-title">' + t('about') + '</h2><div><p>' + t('studio') + '</p><div class="links"><a class="textlink" href="#/sobre-nosotros">' + t('meetNoos') + '</a><a class="textlink" href="media/noos-dossier.pdf" target="_blank" rel="noopener">' + t('dossier') + '</a></div></div></section>' +
     '</div>';
   const hero = main.querySelector('.hero'), video = hero.querySelector('video'), tc = hero.querySelector('.tc');
   hero.querySelector('.hero-side').prepend(audioButton(m => { video.muted = m; if (!m && video.paused) video.play().catch(() => {}); }));
@@ -85,33 +81,33 @@ function home() {
 }
 
 function portfolio() {
-  const groups = ['Todas', 'Escena', 'Cine', 'XR e instalación'];
-  main.innerHTML = '<section class="wrap pagetop"><div class="page-title"><h1>Obras</h1><span class="data count"></span></div>' +
-    '<div class="filters" role="group" aria-label="Filtrar por disciplina">' + groups.map((g, i) => '<button class="filter" aria-pressed="' + !i + '">' + g + '</button>').join('') + '</div>' +
+  const groups = ['', 'Escena', 'Cine', 'XR e instalación'], label = g => g ? (GROUPS[lang] && GROUPS[lang][g]) || g : t('all');
+  main.innerHTML = '<section class="wrap pagetop"><div class="page-title"><h1>' + t('works') + '</h1><span class="data count"></span></div>' +
+    '<div class="filters" role="group" aria-label="' + t('filterBy') + '">' + groups.map((g, i) => '<button class="filter" data-group="' + g + '" aria-pressed="' + !i + '">' + label(g) + '</button>').join('') + '</div>' +
     '<ul class="grid" aria-live="polite"></ul></section>';
   const list = main.querySelector('.grid'), count = main.querySelector('.count');
-  const show = g => { const items = obras.filter(w => g === 'Todas' || w.group === g); list.innerHTML = items.map(w => tile(w, w.cover)).join(''); count.textContent = items.length + ' / ' + obras.length + ' OBRAS'; };
-  main.querySelectorAll('.filter').forEach(b => b.onclick = () => { main.querySelectorAll('.filter').forEach(x => x.setAttribute('aria-pressed', x === b)); show(b.textContent); });
-  show('Todas');
+  const show = g => { const items = obras.filter(w => !g || w.group === g).map(loc); list.innerHTML = items.map(w => tile(w, w.cover)).join(''); count.textContent = items.length + ' / ' + obras.length + ' ' + t('worksCount'); };
+  main.querySelectorAll('.filter').forEach(b => b.onclick = () => { main.querySelectorAll('.filter').forEach(x => x.setAttribute('aria-pressed', x === b)); show(b.dataset.group); });
+  show('');
 }
 
 function detail(w) {
-  const next = obras[(obras.indexOf(w) + 1) % obras.length];
-  const img = (f, i) => '<button class="shot" data-shot="' + i + '" aria-label="Ampliar imagen ' + (i + 1) + ' de ' + w.imgs.length + '"><img loading="lazy" src="' + media(f) + '" alt=""></button>';
+  const next = loc(obras[(obras.findIndex(x => x.id === w.id) + 1) % obras.length]);
+  const img = (f, i) => '<button class="shot" data-shot="' + i + '" aria-label="' + t('enlarge')(i + 1, w.imgs.length) + '"><img loading="lazy" src="' + media(f) + '" alt=""></button>';
   main.innerHTML = '<article class="wrap pagetop work">' +
-    '<p class="crumb"><a href="#/portfolio">Obras</a> / ' + esc(w.group) + '</p>' +
+    '<p class="crumb"><a href="#/portfolio">' + t('works') + '</a> / ' + esc(w.group) + '</p>' +
     '<h1>' + esc(w.title) + '</h1>' +
     '<p class="facts"><span>' + esc(w.subtitle || w.kind) + '</span><span>' + esc(w.year) + '</span></p>' +
     '<div class="viewer">' + (w.cover ? '<img src="' + media(w.cover) + '" alt="' + esc(w.title) + '">' : '<div class="typographic">' + esc(w.title) + '</div>') + '</div>' +
     '<div class="afterfilm"></div>' +
     '<div class="work-info"><div class="synopsis">' + (w.definition ? '<p class="lede">' + esc(w.definition) + '</p>' : '') + '<p>' + esc(w.text) + '</p></div>' +
-    '<dl class="credits"><div><dt>Formato</dt><dd>' + esc(w.kind) + '</dd></div>' + w.credits.map(([r, n]) => '<div><dt>' + esc(r.replace(/:$/, '')) + '</dt><dd>' + esc(n) + '</dd></div>').join('') + '</dl></div>' +
+    '<dl class="credits"><div><dt>' + t('format') + '</dt><dd>' + esc(w.kind) + '</dd></div>' + w.credits.map(([r, n]) => '<div><dt>' + esc(r.replace(/:$/, '')) + '</dt><dd>' + esc(n) + '</dd></div>').join('') + '</dl></div>' +
     (w.imgs.length ? '<div class="gallery">' + w.imgs.map((f, i) => '<figure>' + img(f, i) + (w.captions[f] ? '<figcaption>' + esc(w.captions[f]) + '</figcaption>' : '') + '</figure>').join('') + '</div>' : '') +
-    '<a class="next" href="' + link(next) + '"><span>Siguiente obra</span><strong>' + esc(next.title) + '</strong></a></article>';
+    '<a class="next" href="' + link(next) + '"><span>' + t('nextWork') + '</span><strong>' + esc(next.title) + '</strong></a></article>';
   main.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => lightbox(w, +b.dataset.shot));
   if (!w.videos.length && !w.trailer) return;
   const v = main.querySelector('.viewer'), after = main.querySelector('.afterfilm');
-  const clips = w.videos.length ? w.videos : [{ url: '', label: 'Tráiler' }];
+  const clips = w.videos.length ? w.videos : [{ url: '', label: t('trailer') }];
   function play(i) {
     const clip = clips[i], local = i === 0 && w.trailer;
     if (local) {
@@ -126,7 +122,7 @@ function detail(w) {
       v.style.aspectRatio = '16 / 9';
       v.innerHTML = '<iframe title="' + esc(w.title + ', ' + clip.label) + '" src="' + src + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     }
-    const ext = clip.url ? '<a target="_blank" rel="noopener" href="' + esc(clip.url) + '">Abrir en ' + (clip.url.includes('youtube') ? 'YouTube' : 'Vimeo') + '</a>' : '';
+    const ext = clip.url ? '<a target="_blank" rel="noopener" href="' + esc(clip.url) + '">' + t('openIn') + (clip.url.includes('youtube') ? 'YouTube' : 'Vimeo') + '</a>' : '';
     after.innerHTML = '<div class="alternate">' + (clips.length > 1 ? clips.map((c, j) => '<button data-clip="' + j + '" aria-pressed="' + (j === i) + '">' + esc(c.label) + '</button>').join('') : '') + '</div>' + ext;
     after.querySelectorAll('[data-clip]').forEach(b => b.onclick = () => play(+b.dataset.clip));
   }
@@ -135,9 +131,9 @@ function detail(w) {
 
 function lightbox(w, i) {
   const d = document.createElement('dialog'); d.className = 'lightbox';
-  d.innerHTML = '<img alt=""><p class="data count"></p><button class="lb-close">Cerrar</button><button class="lb-prev" aria-label="Imagen anterior">‹</button><button class="lb-next" aria-label="Imagen siguiente">›</button>';
+  d.innerHTML = '<img alt=""><p class="data count"></p><button class="lb-close">' + t('close') + '</button><button class="lb-prev" aria-label="' + t('prev') + '">‹</button><button class="lb-next" aria-label="' + t('next') + '">›</button>';
   const im = d.querySelector('img'), count = d.querySelector('.count');
-  const show = j => { i = (j + w.imgs.length) % w.imgs.length; im.src = media(w.imgs[i]); im.alt = w.title + ', imagen ' + (i + 1); count.textContent = (i + 1) + ' / ' + w.imgs.length; };
+  const show = j => { i = (j + w.imgs.length) % w.imgs.length; im.src = media(w.imgs[i]); im.alt = w.title + ', ' + t('image') + ' ' + (i + 1); count.textContent = (i + 1) + ' / ' + w.imgs.length; };
   d.querySelector('.lb-close').onclick = () => d.close();
   d.querySelector('.lb-prev').onclick = () => show(i - 1);
   d.querySelector('.lb-next').onclick = () => show(i + 1);
@@ -148,40 +144,49 @@ function lightbox(w, i) {
 }
 
 function about() {
-  const lines = [
-    ['Escena contemporánea', 'Dramaturgias originales sobre la identidad en el mundo digital, la creación mediática de la realidad y la relación entre cuerpo, imagen y tecnología.'],
-    ['Escena interactiva', 'Live cinema, intérpretes que animan avatares y entornos virtuales que responden en tiempo real.'],
-    ['Escena virtual', 'Obras de realidad virtual y mixta en las que el público comparte el espacio con los intérpretes.'],
-    ['Audiovisual', 'Cortometrajes, películas y piezas de danza para la cámara que nacen de la misma investigación escénica.']
-  ];
+  const A = ABOUT[lang];
   main.innerHTML = '<article class="wrap pagetop">' +
-    '<div class="about-intro"><h1>Sobre nosotros</h1><p>NOOS es una productora híbrida de Barcelona dedicada a nuevas formas de experiencia entre las artes escénicas, el audiovisual y las tecnologías inmersivas.</p></div>' +
-    '<img class="about-wide" src="media/about-4k.webp" alt="Escena de Mary’s Room con intérpretes y pantallas">' +
-    '<section class="about-body"><h2>Qué hacemos</h2><div>' +
-      '<p>Desarrollamos espectáculos inmersivos, experiencias XR y VR, producciones audiovisuales y proyectos híbridos en los que el mundo físico y el digital conviven. Nuestras historias nacen de un presente atravesado por la ciencia, la transformación digital y las nuevas maneras de entender y experimentar la realidad.</p>' +
-      '<p>Para nosotros la tecnología no es un recurso complementario, sino un lenguaje dramatúrgico. Una cámara en directo puede prestar su mirada al público, un actor puede dar vida a un avatar en tiempo real y un visor puede situar al espectador dentro de una realidad inestable. Por eso el espectador está en el centro: su presencia, su percepción y su capacidad de interacción forman parte de la obra.</p>' +
-      '<p>Las artes escénicas buscan nuevos públicos y nuevos entornos. El sector tecnológico tiene herramientas muy potentes, como la captura de movimiento, la realidad mixta o los entornos virtuales, que necesitan relatos. NOOS trabaja en ese cruce: creamos obras para teatros y festivales, espacios inmersivos y museos, y ofrecemos a nuestros socios tecnológicos un laboratorio real donde sus herramientas se ponen al servicio de una historia.</p>' +
-      '<p>El nombre viene de <i>noosfera</i>, del griego <i>nóos</i> (mente) y <i>sphaira</i> (esfera): la dimensión universal del pensamiento, los imaginarios y los sueños. Creamos ficción para explorar lo (im)posible, y tecnología para hacerlo realidad.</p>' +
-    '</div></section>' +
-    '<section class="about-body"><h2>Líneas de trabajo</h2><dl class="lines">' + lines.map(([t, d]) => '<div><dt>' + t + '</dt><dd>' + d + '</dd></div>').join('') + '</dl></section>' +
-    '<section class="bio"><img loading="lazy" src="media/ferran-microfono.webp" alt="Ferran Gordillo hablando con un micrófono"><div>' +
+    '<div class="about-intro"><h1>' + t('about') + '</h1><p>' + A.intro + '</p></div>' +
+    '<img class="about-wide" src="media/about-4k.webp" alt="' + esc(A.imgAlt) + '">' +
+    '<section class="about-body"><h2>' + A.whatTitle + '</h2><div>' + A.what.map(p => '<p>' + p + '</p>').join('') + '</div></section>' +
+    '<section class="about-body"><h2>' + A.linesTitle + '</h2><dl class="lines">' + A.lines.map(([x, d]) => '<div><dt>' + x + '</dt><dd>' + d + '</dd></div>').join('') + '</dl></section>' +
+    '<section class="bio"><img loading="lazy" src="media/ferran-microfono.webp" alt="' + esc(A.bioAlt) + '"><div>' +
       '<h2>Ferran Gordillo</h2>' +
-      '<p class="role">Director escénico y audiovisual, dramaturgo y creador XR. Fundador y director artístico de NOOS.</p>' +
-      '<p>Trabaja en la intersección entre las artes escénicas, el cine y la tecnología en tiempo real. Con live cinema, realidad extendida, captura de movimiento y entornos virtuales interactivos, crea experiencias híbridas en las que la tecnología forma parte de la dramaturgia para explorar la percepción, la identidad y la construcción de la realidad.</p>' +
-      '<p>Escribe, dirige y monta sus obras, y diseña sus entornos 3D y sus avatares. Antes de NOOS cofundó y dirigió la compañía Uku’Pacha (2021–2025). Su trabajo se ha presentado en Londres, Berlín, Múnich, Leipzig, Helsinki, Zaragoza y Barcelona. <i>Field Recordings from Oblivion</i> recibió el premio al Mejor Cortometraje Internacional en Choreoscope 2026, y su libro <i>Enso</i>, el primer premio del XI Premio Internacional de Literatura Experimental.</p>' +
-      '<div class="links"><a class="textlink" href="https://drive.google.com/file/d/1Yf2OMT0k8TLIRacNOhRcpHv7469vDT6n/view?usp=sharing" target="_blank" rel="noopener">Dossier de Ferran Gordillo</a><a class="textlink" href="media/noos-dossier.pdf" target="_blank" rel="noopener">Dossier de NOOS (PDF)</a><a class="textlink" href="mailto:production@wearenoos.com">Escribir a NOOS</a></div>' +
+      '<p class="role">' + A.role + '</p>' + A.bio.map(p => '<p>' + p + '</p>').join('') +
+      '<div class="links"><a class="textlink" href="https://drive.google.com/file/d/1Yf2OMT0k8TLIRacNOhRcpHv7469vDT6n/view?usp=sharing" target="_blank" rel="noopener">' + A.links[0] + '</a><a class="textlink" href="media/noos-dossier.pdf" target="_blank" rel="noopener">' + A.links[1] + '</a><a class="textlink" href="mailto:production@wearenoos.com">' + A.links[2] + '</a></div>' +
     '</div></section></article>';
 }
 
 /* ---------- router, clock, header ---------- */
 function render() {
   cleanup.forEach(f => f && f()); cleanup = [];
-  const route = location.hash.slice(1), w = obras.find(x => route === '/obra/' + x.id);
+  const route = location.hash.slice(1), raw = obras.find(x => route === '/obra/' + x.id), w = raw && loc(raw);
+  chrome();
   const page = w || route === '/portfolio' ? 'portfolio' : route === '/sobre-nosotros' ? 'about' : 'inicio';
   document.querySelectorAll('[data-page]').forEach(a => a.dataset.page === page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (w) detail(w); else if (page === 'portfolio') portfolio(); else if (page === 'about') about(); else home();
-  document.title = (w ? w.title : page === 'portfolio' ? 'Obras' : page === 'about' ? 'Sobre nosotros' : 'Escena, cine y XR') + ' · NOOS';
+  document.title = (w ? w.title : page === 'portfolio' ? t('works') : page === 'about' ? t('about') : t('homeTitle')) + ' · NOOS';
   scrollTo(0, 0);
+}
+// header, footer and language switch follow the chosen language
+const langBox = document.createElement('div');
+langBox.className = 'lang'; langBox.setAttribute('role', 'group');
+langBox.innerHTML = LANGS.map(l => '<button type="button" lang="' + l + '" data-lang="' + l + '">' + LANG_LABEL[l] + '</button>').join('');
+document.querySelector('.mast').append(langBox);
+langBox.onclick = e => { const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === lang) return; setLang(b.dataset.lang); const y = scrollY; render(); scrollTo(0, y); };
+function chrome() {
+  document.documentElement.lang = lang;
+  langBox.setAttribute('aria-label', t('langGroup'));
+  langBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  const nav = document.querySelector('.mast nav'); nav.setAttribute('aria-label', t('mainNav'));
+  nav.querySelector('[data-page="inicio"]').textContent = t('home');
+  nav.querySelector('[data-page="portfolio"]').textContent = t('works');
+  nav.querySelector('[data-page="about"]').textContent = t('about');
+  nav.querySelector('[href="#contacto"]').textContent = t('contact');
+  document.querySelector('.wordmark').setAttribute('aria-label', t('logoHome'));
+  document.querySelector('.skip').textContent = t('skip');
+  document.querySelector('.foot-dossier').textContent = t('footDossier');
+  document.querySelector('meta[name="description"]').content = t('metaDesc');
 }
 const clock = document.querySelector('.clock');
 const fmtBCN = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', second: '2-digit' });

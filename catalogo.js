@@ -436,6 +436,9 @@ const obras = [
     "group": "Escena",
     "cover": "aka-foto-1.webp",
     "imgs": [
+      "aka-foto-12.webp",
+      "aka-foto-13.webp",
+      "aka-foto-14.webp",
       "aka-foto-1.webp",
       "aka-foto-2.webp",
       "aka-foto-3.webp",
@@ -446,7 +449,8 @@ const obras = [
       "aka-foto-8.webp",
       "aka-foto-9.webp",
       "aka-foto-10.webp",
-      "aka-foto-11.webp"
+      "aka-foto-11.webp",
+      "aka-foto-15.webp"
     ],
     "videos": [
       {

@@ -46,18 +46,6 @@ const obras = [
         "Alexandra Olmo y Pol Puncernau"
       ],
       [
-        "Dramaturgia digital y escénica (sensography)",
-        "Joumana Mourad"
-      ],
-      [
-        "Dirección técnica audiovisual",
-        "Alfonso Ferri"
-      ],
-      [
-        "Entornos virtuales",
-        "José Fernández"
-      ],
-      [
         "Programación de captura de movimiento",
         "Ferran Gordillo"
       ],
@@ -66,12 +54,8 @@ const obras = [
         "Pablo Espada"
       ],
       [
-        "Dirección de fotografía",
+        "Fotografía",
         "Leo Dutra"
-      ],
-      [
-        "Arte 3D",
-        "Lazar Georgiev"
       ],
       [
         "Vestuario",
@@ -126,12 +110,8 @@ const obras = [
         "Itziar Lember, Cristina Serrano Hurtado y Eva Vular Torres"
       ],
       [
-        "Dirección de fotografía",
+        "Fotografía",
         "Léo Dutra"
-      ],
-      [
-        "Equipo de dirección",
-        "Oriol Vilaseca Gimenez – Urii y Ana Martínez"
       ],
       [
         "Equipo de fotografía",
@@ -180,34 +160,6 @@ const obras = [
         "Ferran Gordillo"
       ],
       [
-        "Asistencia de dirección y trabajo con intérpretes",
-        "Ariadna Grau"
-      ],
-      [
-        "Asistencia de dirección y sensography",
-        "Joumana Mourad"
-      ],
-      [
-        "Asesoramiento técnico",
-        "Marc Antoine"
-      ],
-      [
-        "Diseño de iluminación",
-        "Maria Bori"
-      ],
-      [
-        "Dirección técnica audiovisual y proyecciones",
-        "Alfonso Ferri"
-      ],
-      [
-        "Entornos virtuales",
-        "José Fernández"
-      ],
-      [
-        "Arte 3D",
-        "Saray Bueno"
-      ],
-      [
         "Producción",
         "NOOS, IJAD Dance Company, Espronceda Institute of the Arts y OOT Festival"
       ]
@@ -254,6 +206,10 @@ const obras = [
     "trailer": "trailer-field-recordings-film.mp4",
     "credits": [
       [
+        "Idea creativa",
+        "Ferran Gordillo"
+      ],
+      [
         "Dirección",
         "Ferran Gordillo"
       ],
@@ -262,11 +218,11 @@ const obras = [
         "Ariadna Grau y Clement Hamilton"
       ],
       [
-        "Dirección de fotografía",
+        "Fotografía",
         "Leo Dutra"
       ],
       [
-        "Dirección de arte",
+        "Arte",
         "Carla Carreras"
       ],
       [
@@ -331,7 +287,7 @@ const obras = [
         "Ailin Bars"
       ],
       [
-        "Creación de vídeo",
+        "Vídeo",
         "Leo Dutra"
       ],
       [
@@ -347,12 +303,8 @@ const obras = [
         "Jaume Cané"
       ],
       [
-        "Creación sonora y postproducción técnica",
+        "Sonido y postproducción técnica",
         "Pablo Espada"
-      ],
-      [
-        "Producción",
-        "María Alejandra Navarrete"
       ]
     ]
   },
@@ -416,11 +368,7 @@ const obras = [
         "Ariadna Grau, Marta Rodrigo y Júlia Diez"
       ],
       [
-        "Producción",
-        "Uku’Pacha · Rita Stivala"
-      ],
-      [
-        "Dirección técnica audiovisual",
+        "Técnica audiovisual",
         "Alfonso Ferri"
       ],
       [
@@ -522,7 +470,7 @@ const obras = [
         "Ariadna Grau"
       ],
       [
-        "Creación audiovisual",
+        "Audiovisual",
         "Marc Aleu, Alec Wilson y Miquel Casabó"
       ],
       [
@@ -592,7 +540,7 @@ const obras = [
     "credits": [
       [
         "Idea creativa",
-        "Uku’Pacha"
+        "Ferran Gordillo"
       ],
       [
         "Dirección",
@@ -603,11 +551,11 @@ const obras = [
         "Ariadna Grau y Clement Hamilton"
       ],
       [
-        "Dirección de fotografía",
+        "Fotografía",
         "Leo Dutra"
       ],
       [
-        "Dirección de arte",
+        "Arte",
         "Carla Carreras"
       ],
       [
@@ -731,7 +679,7 @@ const obras = [
         "Ferran Gordillo"
       ],
       [
-        "Interpretación y creación",
+        "Interpretación",
         "Ariadna Grau y Mercè Català"
       ],
       [
@@ -747,7 +695,7 @@ const obras = [
         "Lluc Gordillo"
       ],
       [
-        "Creación audiovisual",
+        "Audiovisual",
         "Alec Wilson, Carles Massot, Joana Valverde, Lídia Rocassalva, Ponç Trillas y Nati Cabezas"
       ],
       [

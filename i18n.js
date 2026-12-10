@@ -193,6 +193,7 @@ const LABELS = {
 };
 const ROLES = {
   en: {
+    'Fotografía': 'Cinematography', 'Técnica audiovisual': 'Audiovisual technology', 'Vídeo': 'Video', 'Audiovisual': 'Audiovisual', 'Sonido y postproducción técnica': 'Sound and technical post-production',
     'Dramaturgia, dirección y producción': 'Dramaturgy, direction and production', 'Interpretación': 'Performers', 'Dramaturgia digital y escénica (sensography)': 'Digital and stage dramaturgy (sensography)',
     'Dirección técnica audiovisual': 'Audiovisual technical direction', 'Entornos virtuales': 'Virtual environments', 'Programación de captura de movimiento': 'Motion capture programming',
     'Diseño sonoro': 'Sound design', 'Dirección de fotografía': 'Director of photography', 'Arte 3D': '3D art', 'Vestuario': 'Costumes', 'Productora': 'Production company',
@@ -209,6 +210,7 @@ const ROLES = {
     'Dirección, creación y dramaturgia': 'Direction, creation and dramaturgy', 'Interpretación y creación': 'Performance and creation', 'Espacio sonoro': 'Soundscape', 'Diseño de luces': 'Lighting design'
   },
   ca: {
+    'Fotografía': 'Fotografia', 'Técnica audiovisual': 'Tècnica audiovisual', 'Vídeo': 'Vídeo', 'Audiovisual': 'Audiovisual', 'Sonido y postproducción técnica': 'So i postproducció tècnica',
     'Dramaturgia, dirección y producción': 'Dramatúrgia, direcció i producció', 'Interpretación': 'Interpretació', 'Dramaturgia digital y escénica (sensography)': 'Dramatúrgia digital i escènica (sensography)',
     'Dirección técnica audiovisual': 'Direcció tècnica audiovisual', 'Entornos virtuales': 'Entorns virtuals', 'Programación de captura de movimiento': 'Programació de captura de moviment',
     'Diseño sonoro': 'Disseny sonor', 'Dirección de fotografía': 'Direcció de fotografia', 'Arte 3D': 'Art 3D', 'Vestuario': 'Vestuari', 'Productora': 'Productora',

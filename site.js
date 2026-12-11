@@ -160,12 +160,14 @@ function about() {
 /* ---------- router, clock, header ---------- */
 function render() {
   cleanup.forEach(f => f && f()); cleanup = [];
-  const route = location.hash.slice(1), raw = obras.find(x => route === '/obra/' + x.id), w = raw && loc(raw);
+  const pathId = (location.pathname.match(/^\/([a-z0-9-]+)\/?$/) || [])[1];
+  const route = location.hash.slice(1) || (pathId ? '/obra/' + pathId : ''), raw = obras.find(x => route === '/obra/' + x.id), w = raw && loc(raw);
   chrome();
   const page = w || route === '/portfolio' ? 'portfolio' : route === '/sobre-nosotros' ? 'about' : 'inicio';
   document.querySelectorAll('[data-page]').forEach(a => a.dataset.page === page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (w && location.hash) history.replaceState(null, '', workHref(w.id));
   if (w) detail(w); else if (page === 'portfolio') portfolio(); else if (page === 'about') about(); else home();
-  document.title = (w ? w.title : page === 'portfolio' ? t('works') : page === 'about' ? t('about') : t('homeTitle')) + ' · NOOS';
+  document.title = page === 'inicio' && !w ? 'NOOS · ' + t('homeTitle') : (w ? w.title + ' · ' + (w.subtitle || w.kind) : page === 'portfolio' ? t('works') : t('about')) + ' · NOOS';
   scrollTo(0, 0);
 }
 // header, footer and language switch follow the chosen language
@@ -195,4 +197,22 @@ addEventListener('scroll', () => document.body.classList.toggle('scrolled', scro
 document.querySelector('.skip').onclick = e => { e.preventDefault(); main.focus(); };
 document.querySelectorAll('a[href="#contacto"]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('contacto').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); });
 addEventListener('hashchange', () => { render(); main.focus({ preventScroll: true }); });
+// works live at real addresses (/o/, /marys-room/…) so a copied link shares that work's preview
+const workHref = id => '/' + id + '/';
+function realLinks(root) { root.querySelectorAll('a[href^="#/obra/"]').forEach(a => { a.href = workHref(a.getAttribute('href').slice(7)); a.dataset.spa = ''; }); }
+new MutationObserver(() => realLinks(document)).observe(main, { childList: true, subtree: true });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+  const raw = a.getAttribute('href');
+  let url;
+  if (a.hasAttribute('data-spa')) url = new URL(a.href).pathname;
+  else if (raw.startsWith('#/')) url = raw === '#/' ? '/' : '/' + raw;
+  else return;
+  e.preventDefault();
+  if (url !== location.pathname + location.hash) history.pushState(null, '', url);
+  render(); main.focus({ preventScroll: true });
+});
+addEventListener('popstate', () => render());
+realLinks(document);
 render();

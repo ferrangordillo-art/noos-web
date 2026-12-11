@@ -13,7 +13,7 @@ function setLang(l) { lang = l; localStorage.setItem('noos-lang', l); }
 const UI = {
   es: {
     skip: 'Saltar al contenido', home: 'Inicio', works: 'Obras', about: 'Sobre nosotros', contact: 'Contacto',
-    langGroup: 'Idioma', homeTitle: 'Escena, cine y XR', logoHome: 'NOOS, portada', mainNav: 'Navegación principal',
+    langGroup: 'Idioma', homeTitle: 'Productora de escena, cine y XR en Barcelona', logoHome: 'NOOS, portada', mainNav: 'Navegación principal',
     heroTitle: 'Nuestra realidad|es la ficción.', tagline: '/ ARTES ESCÉNICAS EXPANDIDAS / XR / AUDIOVISUAL /', reel: 'Reel de NOOS 2026',
     soundOn: 'Activar sonido', soundOff: 'Silenciar',
     etym: 'Del griego <i>nóos</i>, mente, y <i>sphaira</i>, esfera.', def: 'La dimensión universal del pensamiento, los imaginarios y los sueños.',
@@ -29,7 +29,7 @@ const UI = {
   },
   en: {
     skip: 'Skip to content', home: 'Home', works: 'Works', about: 'About us', contact: 'Contact',
-    langGroup: 'Language', homeTitle: 'Stage, film and XR', logoHome: 'NOOS, home', mainNav: 'Main navigation',
+    langGroup: 'Language', homeTitle: 'Production company for stage, film and XR in Barcelona', logoHome: 'NOOS, home', mainNav: 'Main navigation',
     heroTitle: 'Our reality|is fiction.', tagline: '/ EXPANDED PERFORMING ARTS / XR / AUDIOVISUAL /', reel: 'NOOS reel 2026',
     soundOn: 'Sound on', soundOff: 'Mute',
     etym: 'From the Greek <i>nóos</i>, mind, and <i>sphaira</i>, sphere.', def: 'The universal dimension of thought, imaginaries and dreams.',
@@ -45,7 +45,7 @@ const UI = {
   },
   ca: {
     skip: 'Salta al contingut', home: 'Inici', works: 'Obres', about: 'Qui som', contact: 'Contacte',
-    langGroup: 'Idioma', homeTitle: 'Escena, cinema i XR', logoHome: 'NOOS, portada', mainNav: 'Navegació principal',
+    langGroup: 'Idioma', homeTitle: 'Productora d’escena, cinema i XR a Barcelona', logoHome: 'NOOS, portada', mainNav: 'Navegació principal',
     heroTitle: 'La nostra realitat|és la ficció.', tagline: '/ ARTS ESCÈNIQUES EXPANDIDES / XR / AUDIOVISUAL /', reel: 'Reel de NOOS 2026',
     soundOn: 'Activa el so', soundOff: 'Silencia',
     etym: 'Del grec <i>nóos</i>, ment, i <i>sphaira</i>, esfera.', def: 'La dimensió universal del pensament, els imaginaris i els somnis.',

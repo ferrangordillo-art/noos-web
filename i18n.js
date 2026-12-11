@@ -24,7 +24,7 @@ const UI = {
     all: 'Todas', filterBy: 'Filtrar por disciplina', worksCount: 'OBRAS',
     enlarge: (i, n) => 'Ampliar imagen ' + i + ' de ' + n, format: 'Formato', nextWork: 'Siguiente obra', trailer: 'Tráiler', openIn: 'Abrir en ',
     close: 'Cerrar', prev: 'Imagen anterior', next: 'Imagen siguiente', image: 'imagen',
-    footDossier: 'Dossier (PDF)', noscript: 'Activa JavaScript para explorar las obras. <a href="media/noos-intro-720.mp4">Ver la presentación de NOOS</a>.',
+    footDossier: 'Portfolio (PDF)', noscript: 'Activa JavaScript para explorar las obras. <a href="media/noos-intro-720.mp4">Ver la presentación de NOOS</a>.',
     metaDesc: 'NOOS, productora de artes escénicas expandidas, cine y realidad extendida fundada por Ferran Gordillo en Barcelona.'
   },
   en: {
@@ -40,7 +40,7 @@ const UI = {
     all: 'All', filterBy: 'Filter by discipline', worksCount: 'WORKS',
     enlarge: (i, n) => 'Enlarge image ' + i + ' of ' + n, format: 'Format', nextWork: 'Next work', trailer: 'Trailer', openIn: 'Open on ',
     close: 'Close', prev: 'Previous image', next: 'Next image', image: 'image',
-    footDossier: 'Dossier (PDF)', noscript: 'Turn on JavaScript to explore the works. <a href="media/noos-intro-720.mp4">Watch the NOOS reel</a>.',
+    footDossier: 'Portfolio (PDF)', noscript: 'Turn on JavaScript to explore the works. <a href="media/noos-intro-720.mp4">Watch the NOOS reel</a>.',
     metaDesc: 'NOOS, a Barcelona production company for expanded performing arts, film and extended reality, founded by Ferran Gordillo.'
   },
   ca: {
@@ -56,7 +56,7 @@ const UI = {
     all: 'Totes', filterBy: 'Filtra per disciplina', worksCount: 'OBRES',
     enlarge: (i, n) => 'Amplia la imatge ' + i + ' de ' + n, format: 'Format', nextWork: 'Obra següent', trailer: 'Tràiler', openIn: 'Obre a ',
     close: 'Tanca', prev: 'Imatge anterior', next: 'Imatge següent', image: 'imatge',
-    footDossier: 'Dossier (PDF)', noscript: 'Activa JavaScript per explorar les obres. <a href="media/noos-intro-720.mp4">Veure la presentació de NOOS</a>.',
+    footDossier: 'Portfolio (PDF)', noscript: 'Activa JavaScript per explorar les obres. <a href="media/noos-intro-720.mp4">Veure la presentació de NOOS</a>.',
     metaDesc: 'NOOS, productora d’arts escèniques expandides, cinema i realitat estesa fundada per Ferran Gordillo a Barcelona.'
   }
 };
